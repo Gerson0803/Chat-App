@@ -1,0 +1,9 @@
+This is a sample document for the Python chatbot.
+It contains some basic information that can be used to test the RAG functionality.
+The chatbot will use this document to answer questions based on its content.
+You can replace this document with any PDF file to customize the chatbot's knowledge.
+
+Additional information:
+- The system uses embeddings to search for relevant content
+- It then uses an LLM to generate answers based on the found content
+- This is called Retrieval Augmented Generation (RAG)

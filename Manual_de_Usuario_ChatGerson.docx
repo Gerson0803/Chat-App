@@ -1,0 +1,201 @@
+# Manual de Usuario para la Aplicación ChatGerson
+
+## Portada
+**Nombre del Sistema:** ChatGerson  
+**Versión:** 1.0  
+**Fecha:** 27 de octubre de 2025  
+**Autores:** Equipo de Desarrollo  
+**Entidad Responsable:** Gerson Zambrano  
+
+## Información de Elaboración
+**Fecha de Creación:** 27 de octubre de 2025  
+**Última Revisión:** 27 de octubre de 2025  
+**Control de Versiones:** Versión Inicial
+
+## Índice
+1. [Introducción](#introducción)
+2. [Alcance](#alcance)
+3. [Requisitos Previos](#requisitos-previos)
+4. [Instalación y Acceso](#instalación-y-acceso)
+5. [Descripción de Módulos y Funcionalidades](#descripción-de-módulos-y-funcionalidades)
+6. [Solución de Problemas y Preguntas Frecuentes](#solución-de-problemas-y-preguntas-frecuentes)
+7. [Datos de Contacto y Soporte](#datos-de-contacto-y-soporte)
+8. [Glosario](#glosario)
+
+## Introducción
+ChatGerson es una aplicación de chat moderna construida con Next.js que se integra con flujos de trabajo n8n para funcionalidades mejoradas. La aplicación soporta autenticación tradicional por correo electrónico/contraseña y autenticación OAuth de Google, proporcionando a los usuarios opciones flexibles de inicio de sesión. El sistema cuenta con soporte de internacionalización para múltiples idiomas (español, inglés) e incluye gestión segura de conversaciones con historial de mensajes.
+
+Características principales:
+- Capacidades de chat en tiempo real
+- Soporte para adjuntar archivos
+- Interfaz multilenguaje
+- Autenticación segura de usuarios
+- Gestión del historial de conversaciones
+- Integración con servicios de IA externos mediante webhooks
+
+## Alcance
+Este sistema está diseñado para usuarios que necesitan una aplicación de chat segura y rica en funciones con capacidades de automatización de flujos de trabajo. Los usuarios principales incluyen:
+- Usuarios finales que necesitan comunicarse a través de la interfaz de chat
+- Administradores que gestionan cuentas de usuario y configuraciones del sistema
+- Desarrolladores que mantienen y extienden la aplicación
+
+La aplicación está específicamente diseñada para trabajar con bases de datos PostgreSQL y se integra con servicios webhook de n8n para funcionalidades extendidas.
+
+## Requisitos Previos
+### Requisitos de Hardware
+- Mínimo 2GB de RAM
+- 500MB de espacio disponible en disco
+- Conectividad a Internet
+
+### Requisitos de Software
+- Navegador web moderno (Chrome, Firefox, Safari, Edge)
+- Node.js 18+ (para desarrollo)
+- PostgreSQL 12+ (para base de datos)
+- Docker (para despliegue en contenedores)
+
+### Permisos
+- Acceso de lectura/escritura al directorio de la aplicación
+- Credenciales de acceso a la base de datos
+- Acceso de red a los servicios requeridos
+
+## Instalación y Acceso
+### Configuración de Desarrollo
+1. Clonar el repositorio:
+   ```
+   git clone <url-del-repositorio>
+   cd chat-app
+   ```
+
+2. Instalar dependencias:
+   ```
+   pnpm install
+   ```
+
+3. Configurar variables de entorno:
+   - Copiar .env.example a .env.local
+   - Actualizar la cadena de conexión de base de datos y otros valores de configuración
+
+4. Inicializar la base de datos:
+   ```
+   npx prisma migrate dev
+   ```
+
+5. Iniciar el servidor de desarrollo:
+   ```
+   pnpm dev
+   ```
+
+### Despliegue en Producción con Docker
+1. Construir la imagen Docker:
+   ```
+   docker build -t ger08/chatgerson:latest .
+   ```
+
+2. Ejecutar el contenedor:
+   ```
+   docker run -p 3000:3000 ger08/chatgerson:latest
+   ```
+
+### Acceso
+Navegar a `http://localhost:3000` en su navegador web para acceder a la aplicación.
+
+## Descripción de Módulos y Funcionalidades
+
+### Módulo de Autenticación
+El sistema de autenticación soporta dos métodos:
+1. **Autenticación por Correo Electrónico/Contraseña**: Inicio de sesión tradicional con correo y contraseña
+2. **OAuth de Google**: Inicio de sesión único usando cuentas de Google
+
+**Proceso de Inicio de Sesión:**
+1. Navegar a la página de inicio de sesión
+2. Elegir entre correo/contraseña o inicio de sesión con Google
+3. Para correo/contraseña:
+   - Ingresar su correo electrónico y contraseña
+   - Hacer clic en "Iniciar Sesión"
+4. Para OAuth de Google:
+   - Hacer clic en el botón "Iniciar sesión con Google"
+   - Completar el flujo de autenticación de Google
+
+### Módulo de Chat
+La interfaz principal de chat permite a los usuarios:
+- Ver el historial de conversaciones
+- Enviar mensajes de texto
+- Adjuntar archivos a los mensajes
+- Cambiar entre diferentes modelos de IA (OpenAI/Gemini)
+
+**Uso del Chat:**
+1. Seleccionar o crear una conversación desde la barra lateral
+2. Escribir su mensaje en el campo de entrada en la parte inferior
+3. Presionar Enter o hacer clic en el botón de enviar para enviar
+4. Para adjuntar archivos, hacer clic en el ícono del clip y seleccionar archivos
+
+### Gestión de Usuarios
+Los administradores pueden gestionar usuarios a través de la base de datos directamente o utilizando los scripts proporcionados en el directorio scripts.
+
+### Internacionalización
+La aplicación soporta múltiples idiomas:
+- Español (Colombia) - Predeterminado
+- Inglés (EE.UU.)
+- Español (España)
+
+El idioma se detecta automáticamente según la configuración del navegador pero puede cambiarse manualmente.
+
+## Solución de Problemas y Preguntas Frecuentes
+
+### Problemas Comunes
+
+**1. Errores de Conexión a la Base de Datos**
+- Asegúrese de que la DATABASE_URL en su archivo .env.local sea correcta
+- Verifique que el servidor PostgreSQL esté en ejecución
+- Compruebe la configuración del firewall si usa una base de datos remota
+
+**2. Fallos de Autenticación**
+- Verifique las credenciales OAuth de Google en las variables de entorno
+- Asegúrese de que el NEXTAUTH_URL coincida con su URL de despliegue
+- Compruebe que el NEXTAUTH_SECRET esté correctamente configurado
+
+**3. Fallos en la Compilación**
+- Limpie node_modules y reinstale: `pnpm install --force`
+- Verifique errores de compilación de TypeScript
+- Asegúrese de que todas las variables de entorno estén correctamente configuradas
+
+**4. Problemas con la Construcción de Docker**
+- Verifique que Docker tenga suficientes recursos asignados
+- Compruebe que todos los archivos requeridos estén incluidos en el contexto de Docker
+- Asegúrese de que la conexión a la base de datos esté disponible durante la compilación si es necesario
+
+### Preguntas Frecuentes
+
+**P: ¿Cómo restablezco mi contraseña?**
+R: Actualmente, la funcionalidad de restablecimiento de contraseña debe ser manejada por un administrador. Contacte con soporte para asistencia.
+
+**P: ¿Puedo usar la aplicación sin conexión?**
+R: No, la aplicación requiere una conexión a Internet para la autenticación y el procesamiento de mensajes.
+
+**P: ¿Cómo cambio entre modelos de IA?**
+R: Use el selector desplegable en la barra de navegación del chat para cambiar entre los modelos OpenAI y Gemini.
+
+**P: ¿Qué tipos de archivos puedo subir?**
+R: La aplicación soporta formatos comunes de documentos e imágenes. Los archivos grandes pueden ser rechazados por los servicios webhook.
+
+## Datos de Contacto y Soporte
+Para soporte técnico o preguntas sobre la aplicación, por favor contacte:
+
+**Soporte Principal:** Gerson Zambrano  
+**Correo Electrónico:** support@chatgerson.com  
+**GitHub Issues:** [Página de Issues del Repositorio](https://github.com/ger08/chatgerson/issues)
+
+Para asuntos relacionados con seguridad, por favor envíe un correo electrónico directamente a security@chatgerson.com.
+
+## Glosario
+- **Next.js**: Un framework de React para construir aplicaciones web
+- **n8n**: Una herramienta de automatización de flujos de trabajo utilizada para procesamiento backend
+- **Prisma**: Una herramienta ORM (Object-Relational Mapping) para operaciones de base de datos
+- **OAuth**: Un estándar abierto para delegación de acceso comúnmente usado para autenticación
+- **Webhook**: Un método para aumentar o alterar el comportamiento de una página web con callbacks personalizados
+- **Internacionalización (i18n)**: El proceso de diseñar una aplicación de software para que pueda adaptarse a varios idiomas y regiones
+- **Docker**: Una plataforma para desarrollar, distribuir y ejecutar aplicaciones en contenedores
+
+---
+
+*Este documento está destinado para usuarios de la aplicación ChatGerson y debe actualizarse regularmente para reflejar los cambios en el sistema.*

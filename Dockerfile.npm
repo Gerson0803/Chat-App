@@ -1,0 +1,11 @@
+# Use Node.js 18 alpine image as base
+FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production --force
+COPY prisma ./prisma/
+RUN npx prisma generate
+COPY . .
+EXPOSE 3000
+RUN npm run build
+CMD ["npm", "start"]

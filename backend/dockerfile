@@ -1,0 +1,35 @@
+# Usar una imagen base de Python
+FROM python:3.10-slim
+
+# Establecer variables de entorno
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    FLASK_APP=app.py \
+    FLASK_ENV=production
+
+# Crear directorio de trabajo
+WORKDIR /app
+
+# Instalar dependencias del sistema
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copiar requirements primero para aprovechar la caché de Docker
+COPY requirements.txt .
+
+# Instalar dependencias de Python
+RUN pip install --no-cache-dir -r requirements.txt gunicorn==21.2.0
+
+# Copiar el resto de la aplicación
+COPY . .
+
+# Crear carpeta de PDFs si no existe
+RUN mkdir -p pdf_files
+
+# Puerto expuesto
+EXPOSE 8000
+
+# Comando para ejecutar la aplicación con Gunicorn
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "4", "app:app"]
